@@ -17,9 +17,7 @@ find_squares(El, Original) ->
     find_squares(El, Original, 1, 0).
 
 find_squares({R, C}, [H | _]=Original, N, Counter) when N < length(Original) andalso N < length(H) ->
-    Row = lists:nth(R, Original),
-    Col = lists:nth(C, Row),
-    Top = Col,
+    Top = lists:nth(C, lists:nth(R, Original)),
     Right = traverse({R, C+N}, Original),
     Bot = traverse({R+N, C}, Original),
     BotRight = traverse({R+N, C+N}, Original),
