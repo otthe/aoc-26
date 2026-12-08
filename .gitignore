@@ -1,3 +1,4 @@
 *.txt
 *.beam
 .env
+.tool-versions
